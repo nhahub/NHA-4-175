@@ -37,7 +37,7 @@ cp .env.example .env           # edit SECRET_KEY at minimum
 uvicorn main:app --reload --port 7000
 ```
 
-API docs: http://localhost:8000/docs
+API docs: http://localhost:7000/docs
 
 ### Frontend
 
