@@ -1,7 +1,6 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { getMe } from '../api/auth'
-
-const AuthContext = createContext(null)
+import { AuthContext } from './auth-context'
 
 export function AuthProvider({ children }) {
   const [user, setUser]     = useState(null)
@@ -14,12 +13,19 @@ export function AuthProvider({ children }) {
   }, [theme])
 
   useEffect(() => {
-    const token = localStorage.getItem('token')
-    if (!token) { setLoading(false); return }
-    getMe()
-      .then(r => setUser(r.data))
-      .catch(() => localStorage.removeItem('token'))
-      .finally(() => setLoading(false))
+    async function loadUser() {
+      try {
+        const token = localStorage.getItem('token')
+        if (!token) return
+        const r = await getMe()
+        setUser(r.data)
+      } catch {
+        localStorage.removeItem('token')
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadUser()
   }, [])
 
   const login = (token, userData) => {
@@ -41,5 +47,3 @@ export function AuthProvider({ children }) {
     </AuthContext.Provider>
   )
 }
-
-export const useAuth = () => useContext(AuthContext)

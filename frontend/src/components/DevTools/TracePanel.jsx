@@ -180,9 +180,12 @@ export default function TracePanel({ apiBase = "http://localhost:7000" }) {
 
   useEffect(() => {
     if (!open) return;
-    fetchTraces();
+    function poll() {
+      fetchTraces();
+    }
+    poll();
     if (autoRefresh) {
-      intervalRef.current = setInterval(fetchTraces, 3000);
+      intervalRef.current = setInterval(poll, 3000);
     }
     return () => clearInterval(intervalRef.current);
   }, [open, autoRefresh, fetchTraces]);
