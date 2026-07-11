@@ -1,3 +1,4 @@
+import logging
 import os
 from contextlib import asynccontextmanager
 
@@ -6,14 +7,19 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from core.database import init_db
 from core.config import settings
+from core.logging_config import setup_logging
 from tracing import PathoraTracingMiddleware, trace_router
 from routers import auth, upload, predict, exam, evaluate, recommend, history
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    setup_logging()
     os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
     await init_db()
+    logger.info("Pathora backend started (llm_provider=%s, model=%s)", settings.LLM_PROVIDER, settings.OLLAMA_MODEL)
     yield
 
 

@@ -1,22 +1,18 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from pydantic import BaseModel
 
 from core.database import get_db
 from core.security import get_current_user_id
 from models.session import Session
 from models.result import Result
-from services.evaluator_service import evaluate_answers
+from schemas.evaluate import EvaluateResponse
+from services.exam.evaluator import evaluate_answers
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/evaluate", tags=["evaluate"])
-
-
-class EvaluateResponse(BaseModel):
-    session_id: int
-    total_score: float
-    mcq_score: float
-    essay_score: float
-    feedback: dict
 
 
 @router.post("/{session_id}", response_model=EvaluateResponse)
@@ -50,6 +46,7 @@ async def evaluate_session(
             job_title=session.chosen_title,
         )
     except Exception as e:
+        logger.exception("Answer evaluation failed for session_id=%s", session_id)
         raise HTTPException(status_code=502, detail=f"Evaluation failed: {str(e)}")
 
     result = Result(

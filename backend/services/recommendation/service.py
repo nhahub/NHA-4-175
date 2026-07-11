@@ -1,12 +1,8 @@
 import json
-from pathlib import Path
 
-from services.llm_service import llm_service
+from services.llm.client import llm_service
+from services.prompt_loader import load_prompt
 from tracing import TraceSpan
-
-
-def _load_prompt(name: str) -> str:
-    return (Path(__file__).parent.parent / "prompts" / name).read_text(encoding="utf-8")
 
 
 async def recommend_topics(job_title: str, existing_skills: list[str], score: float) -> list[dict]:
@@ -19,7 +15,7 @@ async def recommend_topics(job_title: str, existing_skills: list[str], score: fl
 
         async with TraceSpan("Ollama — recommend", color="purple") as sub:
             sub.set_input({"job_title": job_title, "skills": existing_skills})
-            template = _load_prompt("recommend.txt")
+            template = load_prompt("recommend.txt")
             prompt = (
                 template
                 .replace("{job_title}", job_title)

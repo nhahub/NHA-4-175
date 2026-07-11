@@ -1,15 +1,10 @@
 import re
-import json
 import random
 import asyncio
-from pathlib import Path
 
-from services.llm_service import llm_service
+from services.llm.client import llm_service
+from services.prompt_loader import load_prompt
 from tracing import TraceSpan
-
-
-def _load_prompt(name: str) -> str:
-    return (Path(__file__).parent.parent / "prompts" / name).read_text(encoding="utf-8")
 
 
 def _slug(text: str) -> str:
@@ -19,7 +14,7 @@ def _slug(text: str) -> str:
 async def _generate_for_skill(skill: str, job_title: str, exam_type: str) -> list[dict]:
     """يولّد كل أسئلة الـ skill (2 MCQ + 2 essay) في استدعاء واحد."""
     slug = _slug(skill)
-    template = _load_prompt("gen_skill.txt")
+    template = load_prompt("gen_skill.txt")
     prompt = (
         template
         .replace("{exam_type}", exam_type)

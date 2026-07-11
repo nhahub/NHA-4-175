@@ -1,10 +1,14 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.database import get_db
 from core.security import get_current_user_id
 from models.session import Session
-from services.recommend_service import recommend_topics
+from services.recommendation.service import recommend_topics
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/recommend", tags=["recommend"])
 
@@ -42,6 +46,7 @@ async def get_recommendations(
             score=result.total_score,
         )
     except Exception as e:
+        logger.exception("Recommendation generation failed for session_id=%s", session_id)
         raise HTTPException(status_code=502, detail=f"Recommendation failed: {str(e)}")
 
     result.recommendations = topics

@@ -1,13 +1,10 @@
 import json
 from pathlib import Path
 
-from services.llm_service import llm_service
-from services.file_service import extract_text
+from services.llm.client import llm_service
+from services.parser.file_service import extract_text
+from services.prompt_loader import load_prompt
 from tracing import TraceSpan
-
-
-def _load_prompt(name: str) -> str:
-    return (Path(__file__).parent.parent / "prompts" / name).read_text(encoding="utf-8")
 
 
 async def parse_cv(raw_text: str, file_name: str = "", file_size: int = 0) -> dict:
@@ -18,7 +15,7 @@ async def parse_cv(raw_text: str, file_name: str = "", file_size: int = 0) -> di
             "text_chars": len(raw_text),
         })
 
-        template = _load_prompt("extract_cv.txt")
+        template = load_prompt("extract_cv.txt")
         prompt = template.replace("{cv_text}", raw_text[:8000])
         result = await llm_service.generate_json(prompt, task="CV extract")
 
@@ -42,7 +39,7 @@ async def parse_jd(raw_text: str, file_name: str = "", file_size: int = 0) -> di
             "text_chars": len(raw_text),
         })
 
-        template = _load_prompt("extract_jd.txt")
+        template = load_prompt("extract_jd.txt")
         prompt = template.replace("{jd_text}", raw_text[:8000])
         result = await llm_service.generate_json(prompt, task="JD extract")
 
@@ -61,7 +58,7 @@ async def extract_with_trace(file_path: str) -> str:
 
 
 async def predict_titles(profile: dict) -> list[dict]:
-    template = _load_prompt("predict_title.txt")
+    template = load_prompt("predict_title.txt")
     prompt = template.replace("{profile_json}", json.dumps(profile, indent=2))
     result = await llm_service.generate_json(prompt, task="predict titles")
     return result if isinstance(result, list) else []

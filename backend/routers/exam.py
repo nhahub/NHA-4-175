@@ -1,25 +1,18 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from pydantic import BaseModel
 
 from core.database import get_db
 from core.security import get_current_user_id
 from core.timing import measure
 from models.session import Session
-from services.exam_service import generate_exam
+from schemas.exam import ExamResponse, SubmitAnswersRequest
+from services.exam.generator import generate_exam
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/exam", tags=["exam"])
-
-
-class ExamResponse(BaseModel):
-    session_id: int
-    questions: list[dict]
-    total_questions: int
-
-
-class SubmitAnswersRequest(BaseModel):
-    answers: dict[str, str]
-    user_seconds: float = 0   # الوقت اللي اليوزر اخده لحل الامتحان
 
 
 def _get_skills(extracted: dict, doc_type: str) -> list[str]:
@@ -66,6 +59,7 @@ async def generate_session_exam(
         with measure() as t:
             questions = await generate_exam(skills, session.chosen_title, session.doc_type)
     except Exception as e:
+        logger.exception("Exam generation failed for session_id=%s", session_id)
         raise HTTPException(status_code=502, detail=f"Exam generation failed: {str(e)}")
 
     session.exam = questions

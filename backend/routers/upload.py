@@ -1,28 +1,24 @@
+import logging
 import os
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
 from sqlalchemy.ext.asyncio import AsyncSession
-from pydantic import BaseModel
 
 from core.database import get_db
 from core.config import settings
 from core.security import get_current_user_id
 from models.session import Session
-from services.file_service import extract_text, save_upload
-from services.parser_service import parse_cv, parse_jd
+from schemas.upload import UploadResponse
+from services.parser.file_service import extract_text, save_upload
+from services.parser.service import parse_cv, parse_jd
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/upload", tags=["upload"])
 
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc"}
 MAX_BYTES = settings.MAX_FILE_SIZE_MB * 1024 * 1024
-
-
-class UploadResponse(BaseModel):
-    session_id: int
-    doc_type: str
-    extracted_info: dict
-    file_name: str
 
 
 @router.post("", response_model=UploadResponse, status_code=201)
@@ -50,6 +46,7 @@ async def upload_document(
     try:
         raw_text = extract_text(file_path)
     except Exception as e:
+        logger.exception("Text extraction failed for %s", file.filename)
         raise HTTPException(status_code=422, detail=f"Could not extract text: {str(e)}")
 
     if not raw_text.strip():
@@ -62,6 +59,7 @@ async def upload_document(
         else:
             extracted = await parse_jd(raw_text)
     except Exception as e:
+        logger.exception("LLM parsing failed for session doc_type=%s", doc_type)
         raise HTTPException(status_code=502, detail=f"LLM parsing failed: {str(e)}")
 
     # Create session

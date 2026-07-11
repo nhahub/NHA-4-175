@@ -15,17 +15,31 @@ An AI-powered career assistant that takes a candidate's CV and a target job desc
 └── frontend/    # React SPA client
 ```
 
-See [backend/README.md](backend/README.md) for the API flow and backend architecture.
+See [backend/README.md](backend/README.md) for the API flow, [docs/architecture.md](docs/architecture.md) for the system design, and [docs/api.md](docs/api.md) for the endpoint reference.
 
 ## Getting Started
 
-### Prerequisites
+### Option 1: Docker Compose (backend + frontend + Ollama)
+
+```bash
+cp backend/.env.example backend/.env   # edit SECRET_KEY at minimum
+docker compose up --build
+```
+
+Backend: http://localhost:7000/docs · Frontend: http://localhost:5173
+
+The `ollama` service starts empty — pull the model once it's up:
+`docker compose exec ollama ollama pull qwen2.5:7b`
+
+### Option 2: Manual setup
+
+#### Prerequisites
 
 - Python 3.11+
 - Node.js 18+
 - [Ollama](https://ollama.com) installed and running locally (default model: `qwen2.5:7b`)
 
-### Backend
+#### Backend
 
 ```bash
 cd backend
@@ -39,7 +53,7 @@ uvicorn main:app --reload --port 7000
 
 API docs: http://localhost:7000/docs
 
-### Frontend
+#### Frontend
 
 ```bash
 cd frontend

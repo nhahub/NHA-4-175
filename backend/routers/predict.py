@@ -1,22 +1,17 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from pydantic import BaseModel
 
 from core.database import get_db
 from core.security import get_current_user_id
 from models.session import Session
-from services.parser_service import predict_titles
+from schemas.predict import PredictResponse, ChooseTitleRequest
+from services.parser.service import predict_titles
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/predict", tags=["predict"])
-
-
-class PredictResponse(BaseModel):
-    session_id: int
-    titles: list[dict]
-
-
-class ChooseTitleRequest(BaseModel):
-    chosen_title: str
 
 
 @router.get("/{session_id}", response_model=PredictResponse)
@@ -39,6 +34,7 @@ async def get_predictions(
     try:
         titles = await predict_titles(session.extracted_info)
     except Exception as e:
+        logger.exception("Title prediction failed for session_id=%s", session_id)
         raise HTTPException(status_code=502, detail=f"Prediction failed: {str(e)}")
 
     session.predicted_titles = titles

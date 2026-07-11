@@ -58,12 +58,20 @@ backend/
 ├── core/
 │   ├── config.py            # Settings (pydantic-settings)
 │   ├── database.py          # Async SQLAlchemy engine
-│   └── security.py          # JWT + bcrypt
-├── models/
+│   ├── security.py          # JWT + bcrypt
+│   ├── logging_config.py    # Console logging setup
+│   └── timing.py            # measure() context manager
+├── models/                  # SQLAlchemy ORM models
 │   ├── user.py
 │   ├── session.py
 │   └── result.py
-├── routers/
+├── schemas/                 # Pydantic request/response models
+│   ├── auth.py
+│   ├── upload.py
+│   ├── predict.py
+│   ├── exam.py
+│   └── evaluate.py
+├── routers/                 # API layer only — no business logic
 │   ├── auth.py
 │   ├── upload.py
 │   ├── predict.py
@@ -71,20 +79,27 @@ backend/
 │   ├── evaluate.py
 │   ├── recommend.py
 │   └── history.py
-├── services/
-│   ├── llm_service.py       # Ollama client
-│   ├── file_service.py      # PDF/DOCX extraction
-│   ├── parser_service.py    # CV/JD parsing
-│   ├── exam_service.py      # Exam generation
-│   ├── evaluator_service.py # Answer evaluation
-│   └── recommend_service.py # Topic recommendations
-└── prompts/                 # All LLM prompt templates
+├── services/                 # Business logic, grouped by domain
+│   ├── prompt_loader.py       # shared prompts/*.txt loader
+│   ├── llm/
+│   │   └── client.py          # Ollama / HF Inference client
+│   ├── parser/
+│   │   ├── file_service.py    # PDF/DOCX text extraction + upload storage
+│   │   └── service.py         # CV/JD parsing, title prediction
+│   ├── exam/
+│   │   ├── generator.py       # Exam question generation
+│   │   └── evaluator.py       # Answer evaluation/scoring
+│   └── recommendation/
+│       └── service.py         # Course topic recommendations
+├── tests/                    # pytest suite (health + auth flow)
+└── prompts/                  # All LLM prompt templates
     ├── extract_cv.txt
     ├── extract_jd.txt
     ├── predict_title.txt
-    ├── gen_mcq.txt
-    ├── gen_essay.txt
+    ├── gen_skill.txt
     ├── evaluate_mcq.txt
     ├── evaluate_essay.txt
     └── recommend.txt
 ```
+
+See [`docs/architecture.md`](../docs/architecture.md) and [`docs/api.md`](../docs/api.md) for more detail.

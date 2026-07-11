@@ -1,12 +1,8 @@
 import json
-from pathlib import Path
 
-from services.llm_service import llm_service
+from services.llm.client import llm_service
+from services.prompt_loader import load_prompt
 from tracing import TraceSpan
-
-
-def _load_prompt(name: str) -> str:
-    return (Path(__file__).parent.parent / "prompts" / name).read_text(encoding="utf-8")
 
 
 def _clamp(val, lo=0, hi=10):
@@ -26,8 +22,8 @@ async def evaluate_answers(questions: list[dict], answers: dict[str, str], job_t
             "answered": sum(1 for q in questions if (answers.get(q["id"]) or "").strip()),
         })
 
-        mcq_tmpl = _load_prompt("evaluate_mcq.txt")
-        essay_tmpl = _load_prompt("evaluate_essay.txt")
+        mcq_tmpl = load_prompt("evaluate_mcq.txt")
+        essay_tmpl = load_prompt("evaluate_essay.txt")
 
         per_question = []
         mcq_scores = []
