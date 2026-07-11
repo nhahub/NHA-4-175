@@ -1,16 +1,53 @@
-# React + Vite
+# Pathora — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React SPA client for the Pathora AI Career Assistant. Talks to the [backend](../backend) REST API.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 18+
+- The backend running at `http://localhost:7000` (see [backend/README.md](../backend/README.md) or the root [README](../README.md) for Docker Compose)
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+App runs at http://localhost:5173.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The API base URL is currently hardcoded to `http://localhost:7000` in
+[`src/api/client.js`](src/api/client.js) — change it there if the backend runs
+elsewhere.
+
+## Scripts
+
+| Command         | Purpose                                  |
+| ---------------- | ----------------------------------------- |
+| `npm run dev`    | Start the Vite dev server with HMR         |
+| `npm run build`  | Production build to `dist/`                |
+| `npm run lint`   | ESLint (also run in CI)                    |
+| `npm run preview`| Preview the production build locally       |
+
+## Project Structure
+
+```
+src/
+├── api/            # axios client + per-resource API calls (auth, sessions)
+├── components/     # Navbar, shared UI primitives, DevTools/TracePanel (dev-only trace viewer)
+├── context/        # auth-context.js (context object), AuthContext.jsx (provider), useAuth.js (hook)
+├── pages/          # one file + CSS module per screen (Login, Upload, Exam, Results, History, ...)
+├── App.jsx         # routes + route guards
+└── main.jsx        # entry point
+```
+
+`useAuth`/`AuthContext` are split across three files instead of one — this is
+required by `eslint-plugin-react-refresh`, which only allows a file to export
+React components if it wants Fast Refresh (HMR) to work correctly for that
+file; the context object and the hook both live in plain (non-component)
+modules.
+
+## Notes
+
+- Styling is CSS Modules per component/page (no Tailwind/UI library).
+- `TracePanel` (dev-only) visualizes backend request/LLM traces from `GET /api/traces`; it's rendered only when `import.meta.env.DEV` is true.

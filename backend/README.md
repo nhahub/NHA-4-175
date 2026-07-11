@@ -27,6 +27,20 @@ uvicorn main:app --reload --port 7000
 
 API docs at: http://localhost:7000/docs
 
+Or via Docker Compose from the repo root — see the [root README](../README.md#option-1-docker-compose-backend--frontend--ollama).
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+`tests/` covers the health check and the full auth flow (register, login,
+duplicate email, invalid credentials, `/me`). Each test gets an isolated
+SQLite file (`test.db`), created and torn down per test — see
+`tests/conftest.py`.
+
 ## API Flow
 
 ```

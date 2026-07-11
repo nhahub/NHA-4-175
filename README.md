@@ -1,5 +1,7 @@
 # Pathora — AI Career Assistant
 
+[![CI](https://github.com/nhahub/NHA-4-175/actions/workflows/ci.yml/badge.svg)](https://github.com/nhahub/NHA-4-175/actions/workflows/ci.yml)
+
 An AI-powered career assistant that takes a candidate's CV and a target job description, predicts the best-fit job title, generates a tailored exam (MCQ + essay), evaluates the answers with an LLM, and recommends courses to close skill gaps.
 
 ## Tech Stack
@@ -72,3 +74,17 @@ App runs at: http://localhost:5173
 5. Evaluate answers and view score/feedback (`POST /evaluate/{session_id}`).
 6. Get course recommendations (`GET /recommend/{session_id}`).
 7. Browse past sessions (`GET /history`).
+
+## Development
+
+CI (`.github/workflows/ci.yml`) runs on every push/PR to `main`:
+
+- **backend**: `pytest` (see [backend/README.md](backend/README.md#tests))
+- **frontend**: `eslint` + `vite build` (see [frontend/README.md](frontend/README.md#scripts))
+
+Run the same checks locally before pushing:
+
+```bash
+cd backend && pytest
+cd frontend && npm run lint && npm run build
+```
