@@ -1,0 +1,18 @@
+/no_think
+Return ONLY valid JSON, no explanation, no markdown.
+
+You are evaluating a candidate's MCQ answer for the role of {job_title}.
+ 
+Question: {question}
+Options: {options}
+Correct answer: {correct_answer}
+Candidate's answer: {user_answer}
+ 
+Return ONLY a valid JSON object — no extra text, no markdown fences:
+ 
+{
+  "is_correct": true or false,
+  "score": 0 or 10,
+  "feedback": "One sentence of constructive feedback explaining the correct answer"
+}
+ 

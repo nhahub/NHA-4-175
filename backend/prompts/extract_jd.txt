@@ -1,0 +1,22 @@
+/no_think
+Return ONLY valid JSON, no explanation, no markdown.
+
+You are an expert job description analyzer. Extract structured information from the job description below.
+
+Return ONLY a valid JSON object with this exact schema — no extra text, no markdown fences:
+
+{
+  "job_title": "string or null",
+  "company": "string or null",
+  "required_skills": ["list of required technical skills"],
+  "preferred_skills": ["list of nice-to-have skills"],
+  "programming_languages": ["required languages"],
+  "frameworks_and_tools": ["required frameworks/tools"],
+  "experience_years_required": number or null,
+  "responsibilities": ["key responsibilities"],
+  "education_required": "string describing education requirement or null",
+  "summary": "2-3 sentence summary of the role"
+}
+
+JOB DESCRIPTION TEXT:
+{jd_text}

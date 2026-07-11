@@ -1,0 +1,107 @@
+.page {
+  max-width: 760px; margin: 0 auto;
+  padding: 48px 24px 80px;
+  display: flex; flex-direction: column; gap: 36px;
+  animation: fadeUp 0.35s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.center {
+  min-height: calc(100vh - 60px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; padding: 24px;
+}
+.loadingText { font-size: 16px; font-weight: 500; color: var(--text); }
+.loadingHint { font-size: 13px; color: var(--text3); text-align: center; max-width: 320px; }
+
+.header { text-align: center; }
+.stepBadge {
+  display: inline-block; margin-bottom: 12px;
+  padding: 4px 12px; border-radius: 20px;
+  background: var(--accent-bg); color: var(--accent);
+  font-size: 12px; font-weight: 600; border: 1px solid var(--accent-border);
+}
+.title { font-family: var(--font-display); font-size: 34px; letter-spacing: -0.04em; color: var(--text); }
+
+.scoreCard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 32px;
+  display: flex; align-items: center; gap: 40px;
+  box-shadow: var(--shadow);
+}
+.ringWrap { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
+.ringLabel { font-size: 13px; color: var(--text3); font-weight: 500; }
+
+.subScores { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.subScore  { display: flex; flex-direction: column; gap: 8px; }
+.subLabel  { font-size: 13px; color: var(--text2); font-weight: 500; }
+.subNum    { font-size: 22px; font-weight: 700; color: var(--text); }
+
+.section { display: flex; flex-direction: column; gap: 14px; }
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: 22px; letter-spacing: -0.02em; color: var(--text);
+}
+
+.qList { display: flex; flex-direction: column; gap: 8px; }
+
+.qRow {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+}
+.qRowHeader {
+  width: 100%; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: none; border: none; cursor: pointer;
+  transition: background var(--transition);
+}
+.qRowHeader:hover { background: var(--surface2); }
+
+.qRowLeft  { display: flex; align-items: center; gap: 8px; }
+.qRowRight { display: flex; align-items: center; gap: 12px; }
+
+.qIdx { font-size: 12px; font-weight: 700; color: var(--text3); }
+.qTypeBadge {
+  padding: 2px 7px; border-radius: 4px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+}
+.mcqBadge   { background: var(--accent-bg); color: var(--accent); }
+.essayBadge { background: var(--success-bg); color: var(--success); }
+
+.qSkill { font-size: 13px; color: var(--text2); }
+
+.qScore { font-size: 14px; font-weight: 700; }
+.good   { color: var(--success); }
+.mid    { color: var(--accent); }
+.bad    { color: var(--error); }
+
+.chevron { font-size: 10px; color: var(--text3); }
+
+.qDetail {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.feedback { display: flex; flex-direction: column; gap: 8px; }
+.correct { font-size: 13px; font-weight: 600; color: var(--success); }
+.wrong   { font-size: 13px; font-weight: 600; color: var(--error); }
+.feedbackText { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+.essayFeedback { display: flex; flex-direction: column; gap: 16px; }
+.dimension { display: flex; flex-direction: column; gap: 6px; }
+.dimHeader { display: flex; align-items: center; justify-content: space-between; }
+.dimLabel  { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; }
+.dimScore  { font-size: 13px; font-weight: 700; }
+.overallFeedback { padding-top: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 560px) {
+  .scoreCard { flex-direction: column; align-items: center; }
+}

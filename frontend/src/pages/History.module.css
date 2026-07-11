@@ -1,0 +1,58 @@
+.page {
+  max-width: 760px; margin: 0 auto;
+  padding: 48px 24px 80px;
+  display: flex; flex-direction: column; gap: 28px;
+  animation: fadeUp 0.35s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.center {
+  min-height: calc(100vh - 60px);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; }
+.title { font-family: var(--font-display); font-size: 32px; letter-spacing: -0.04em; color: var(--text); }
+.subtitle { font-size: 14px; color: var(--text3); margin-top: 4px; }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 18px; border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--border);
+  cursor: pointer; text-align: left; width: 100%;
+  transition: all var(--transition);
+}
+.row:hover { border-color: var(--accent-border); box-shadow: var(--shadow); transform: translateY(-1px); }
+
+.rowIcon { font-size: 24px; flex-shrink: 0; }
+
+.rowMain { flex: 1; min-width: 0; }
+.rowTitle { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rowSub   { font-size: 13px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.rowMeta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.scoreChip {
+  font-size: 13px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+}
+.score_success { background: var(--success-bg); color: var(--success); }
+.score_medium  { background: var(--accent-bg);  color: var(--accent); }
+.score_high    { background: var(--error-bg);   color: var(--error); }
+
+.pending { font-size: 12px; color: var(--text3); }
+.arrow   { color: var(--text3); font-size: 14px; }
+
+.empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px; padding: 80px 24px; text-align: center;
+}
+.emptyIcon { font-size: 48px; opacity: 0.5; }
+.emptyText { font-size: 18px; font-weight: 500; color: var(--text); }
+.emptyHint { font-size: 14px; color: var(--text3); margin-bottom: 8px; }

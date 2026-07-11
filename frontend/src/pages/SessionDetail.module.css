@@ -1,0 +1,106 @@
+.page {
+  max-width: 760px; margin: 0 auto;
+  padding: 32px 24px 80px;
+  display: flex; flex-direction: column; gap: 24px;
+  animation: fadeUp 0.35s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.center {
+  min-height: calc(100vh - 60px);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.back {
+  background: none; border: none;
+  font-size: 13px; color: var(--text3); cursor: pointer;
+  padding: 0; transition: color var(--transition); text-align: left;
+}
+.back:hover { color: var(--text); }
+
+.header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px;
+}
+.headerLeft { display: flex; align-items: flex-start; gap: 14px; }
+.docIcon    { font-size: 36px; flex-shrink: 0; margin-top: 2px; }
+.title      { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.03em; color: var(--text); }
+.meta       { font-size: 13px; color: var(--text3); margin-top: 4px; }
+
+.scoreBox { text-align: right; flex-shrink: 0; }
+.scoreBig { font-size: 40px; font-weight: 800; color: var(--accent); display: block; line-height: 1; }
+.scoreLabel { font-size: 13px; color: var(--text3); }
+
+.tabs {
+  display: flex; gap: 4px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+.tab {
+  padding: 8px 16px; border-radius: 8px 8px 0 0;
+  background: none; border: none;
+  font-size: 14px; color: var(--text3); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: all var(--transition);
+}
+.tab:hover { color: var(--text); background: var(--surface2); }
+.tabActive  { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+
+.tabContent { display: flex; flex-direction: column; gap: 16px; animation: fadeIn 0.15s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.scoreCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.miniCard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.miniLabel { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+.miniScore { font-size: 28px; font-weight: 800; color: var(--text); }
+
+.infoCard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.cardTitle { font-size: 14px; font-weight: 600; color: var(--text2); }
+.skillTags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill {
+  font-size: 13px; padding: 4px 10px; border-radius: 6px;
+  background: var(--surface2); color: var(--text2); border: 1px solid var(--border);
+}
+.summaryText { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+.qList  { display: flex; flex-direction: column; gap: 10px; }
+.qRow {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.qRowHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.qNum     { font-size: 12px; font-weight: 700; color: var(--text3); }
+.qSkill   { font-size: 13px; color: var(--text2); }
+.qScore   { margin-left: auto; font-size: 13px; font-weight: 700; }
+.good  { color: var(--success); }
+.mid   { color: var(--accent); }
+.bad   { color: var(--error); }
+.feedbackText { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+.recList { display: flex; flex-direction: column; gap: 10px; }
+.recCard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.recTop  { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.recTopic { font-size: 15px; font-weight: 500; color: var(--text); }
+.recReason { font-size: 14px; color: var(--text2); line-height: 1.5; }
+
+.actions { display: flex; justify-content: flex-end; }
+
+@media (max-width: 480px) {
+  .scoreCards { grid-template-columns: 1fr; }
+}

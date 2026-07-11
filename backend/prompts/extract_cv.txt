@@ -1,0 +1,22 @@
+/no_think
+Return ONLY valid JSON, no explanation, no markdown.
+
+You are an expert CV analyzer. Extract structured information from the CV text below.
+
+Return ONLY a valid JSON object with this exact schema — no extra text, no markdown fences:
+
+{
+  "full_name": "string or null",
+  "email": "string or null",
+  "skills": ["list of technical skills"],
+  "programming_languages": ["list of languages"],
+  "frameworks_and_tools": ["list of frameworks/tools/technologies"],
+  "experience_years": number or null,
+  "job_titles_held": ["previous job titles"],
+  "education": [{"degree": "...", "field": "...", "institution": "..."}],
+  "certifications": ["list of certifications"],
+  "summary": "2-3 sentence summary of the candidate profile"
+}
+
+CV TEXT:
+{cv_text}

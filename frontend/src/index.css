@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f7f5f0;
+  --bg2: #eeeae2;
+  --bg3: #e4e0d8;
+  --surface: #ffffff;
+  --surface2: #f2efe8;
+  --border: #d8d4cc;
+  --border2: #c8c4bc;
+  --text: #1a1814;
+  --text2: #5a5650;
+  --text3: #8a8680;
+  --accent: #c8622a;
+  --accent2: #e07840;
+  --accent-bg: #fdf0e8;
+  --accent-border: #f0c4a0;
+  --success: #2a7a4a;
+  --success-bg: #e8f5ee;
+  --error: #b83030;
+  --error-bg: #fdeaea;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 8px rgba(0,0,0,0.08), 0 16px 40px rgba(0,0,0,0.10);
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #131210;
+  --bg2: #1c1a17;
+  --bg3: #242220;
+  --surface: #1e1c19;
+  --surface2: #272420;
+  --border: #38352f;
+  --border2: #484440;
+  --text: #f0ece4;
+  --text2: #a8a49c;
+  --text3: #6a6660;
+  --accent: #e07840;
+  --accent2: #f09050;
+  --accent-bg: #2a1e14;
+  --accent-border: #5a3820;
+  --success: #4aaa6a;
+  --success-bg: #0e2a1a;
+  --error: #e05050;
+  --error-bg: #2a0e0e;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.25);
+  --shadow-lg: 0 4px 8px rgba(0,0,0,0.3), 0 16px 40px rgba(0,0,0,0.4);
+}
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* Utility */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}

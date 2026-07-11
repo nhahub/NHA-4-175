@@ -1,0 +1,132 @@
+.page {
+  max-width: 760px; margin: 0 auto;
+  padding: 0 24px 80px;
+  display: flex; flex-direction: column; gap: 32px;
+  animation: fadeUp 0.35s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.center {
+  min-height: calc(100vh - 60px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; padding: 24px;
+}
+.loadingText  { font-size: 16px; font-weight: 500; color: var(--text); }
+.loadingHint  { font-size: 13px; color: var(--text3); text-align: center; max-width: 320px; }
+
+/* sticky progress */
+.progressBar {
+  position: sticky; top: 60px; z-index: 50;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 10px 0; margin: 0 -24px;
+}
+.progressInner {
+  display: flex; align-items: center; gap: 12px;
+  max-width: 760px; margin: 0 auto; padding: 0 24px;
+}
+.progressText { font-size: 13px; color: var(--text2); white-space: nowrap; min-width: 100px; }
+.track { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+.fill  { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.4s ease; }
+.progressPct { font-size: 13px; font-weight: 600; color: var(--accent); min-width: 36px; text-align: right; }
+
+.header { text-align: center; padding-top: 32px; }
+.stepBadge {
+  display: inline-block; margin-bottom: 12px;
+  padding: 4px 12px; border-radius: 20px;
+  background: var(--accent-bg); color: var(--accent);
+  font-size: 12px; font-weight: 600; border: 1px solid var(--accent-border);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 34px; letter-spacing: -0.04em; color: var(--text); margin-bottom: 8px;
+}
+.subtitle { font-size: 15px; color: var(--text2); line-height: 1.6; }
+
+.questions { display: flex; flex-direction: column; gap: 20px; }
+
+.questionCard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  transition: border-color var(--transition);
+}
+.questionCard:has(.optionActive), .questionCard:has(textarea:focus) {
+  border-color: var(--accent-border);
+}
+
+.qHeader { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.qNum {
+  font-size: 12px; font-weight: 700; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.qType {
+  padding: 2px 8px; border-radius: 4px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+}
+.qTypeMcq   { background: var(--accent-bg); color: var(--accent); }
+.qTypeEssay { background: var(--success-bg); color: var(--success); }
+.qSkill {
+  margin-left: auto; font-size: 12px; color: var(--text3);
+  background: var(--surface2); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border);
+}
+
+.qText { font-size: 16px; color: var(--text); line-height: 1.6; font-weight: 400; }
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface2);
+  text-align: left; cursor: pointer;
+  transition: all var(--transition);
+}
+.option:hover { border-color: var(--accent-border); background: var(--accent-bg); }
+.optionActive { border-color: var(--accent) !important; background: var(--accent-bg) !important; }
+
+.optKey {
+  flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--bg3); border: 1px solid var(--border2);
+  font-size: 12px; font-weight: 700; color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+}
+.optionActive .optKey { background: var(--accent); color: white; border-color: var(--accent); }
+.optVal { font-size: 14px; color: var(--text); line-height: 1.5; padding-top: 3px; }
+
+.essayWrap { display: flex; flex-direction: column; gap: 10px; }
+.criteria { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.criteriaLabel { font-size: 12px; color: var(--text3); }
+.criterionTag {
+  font-size: 11px; padding: 2px 8px; border-radius: 4px;
+  background: var(--surface2); color: var(--text2); border: 1px solid var(--border);
+}
+
+.submitArea { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.unansweredNote { font-size: 13px; color: var(--text3); }
+
+/* Modal */
+.overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 32px;
+  max-width: 400px; width: 100%;
+  box-shadow: var(--shadow-lg);
+  animation: fadeUp 0.2s ease;
+}
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 22px; letter-spacing: -0.02em;
+  color: var(--text); margin-bottom: 12px;
+}
+.modalText { font-size: 14px; color: var(--text2); line-height: 1.6; margin-bottom: 24px; }
+.modalActions { display: flex; gap: 10px; justify-content: flex-end; }

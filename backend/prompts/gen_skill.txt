@@ -1,0 +1,43 @@
+Return ONLY a valid JSON array with exactly 4 objects: 2 MCQ then 2 essay. No explanation, no markdown.
+
+Job title: {job_title}
+Exam type: {exam_type}
+Skill: {skill}
+
+Schema:
+[
+  {
+    "id": "mcq_{skill_slug}_1",
+    "type": "mcq",
+    "skill": "{skill}",
+    "question": "question text?",
+    "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
+    "correct_answer": "A",
+    "explanation": "brief explanation"
+  },
+  {
+    "id": "mcq_{skill_slug}_2",
+    "type": "mcq",
+    "skill": "{skill}",
+    "question": "question text?",
+    "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
+    "correct_answer": "B",
+    "explanation": "brief explanation"
+  },
+  {
+    "id": "essay_{skill_slug}_1",
+    "type": "essay",
+    "skill": "{skill}",
+    "question": "question text?",
+    "evaluation_criteria": ["criterion 1", "criterion 2"],
+    "expected_depth": "moderate"
+  },
+  {
+    "id": "essay_{skill_slug}_2",
+    "type": "essay",
+    "skill": "{skill}",
+    "question": "question text?",
+    "evaluation_criteria": ["criterion 1", "criterion 2"],
+    "expected_depth": "moderate"
+  }
+]
