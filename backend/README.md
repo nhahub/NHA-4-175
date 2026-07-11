@@ -22,7 +22,7 @@ cp .env.example .env           # edit SECRET_KEY at minimum
 ## Run
 
 ```bash
-uvicorn main:app --reload --port 8000
+uvicorn main:app --reload --port 7000
 ```
 
 API docs at: http://localhost:7000/docs
